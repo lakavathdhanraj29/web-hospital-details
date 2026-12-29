@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>CareFlow — Hospital Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="CareFlow home"><span class="brand-mark">✚</span><span>care<span class="brand-light">flow</span><small>HOSPITAL SYSTEM</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="patients"><span>♙</span> Patients <b id="patientNavCount">0</b></button>
+        <button class="nav-item" data-page="doctors"><span>✚</span> Doctors</button>
+        <button class="nav-item" data-page="appointments"><span>▣</span> Appointments</button>
+        <button class="nav-item" data-page="records"><span>▤</span> Medical records</button>
+        <button class="nav-item" data-page="billing"><span>＄</span> Billing</button>
+        <button class="nav-item" data-page="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Manage your care team with ease.</p><button id="helpBtn">Quick guide <span>→</span></button></div><div class="storage-note"><span class="live-dot"></span> All changes saved locally</div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search anything..." aria-label="Search"></label><button class="icon-button" id="notificationBtn" aria-label="Notifications">♧<i></i></button><div class="profile"><div class="avatar avatar-purple">AM</div><div><strong>Lakavath Dhanraj</strong><small>Administrator</small></div><span class="chevron">⌄</span></div></div></header>
+      <section class="page-content">
+        <div class="welcome-row"><div><p class="eyebrow" id="todayLabel">MONDAY, JUNE 10, 2024</p><h1 id="pageTitle">Good morning, Alex <span>☀️</span></h1><p class="subtitle" id="pageSubtitle">Here’s what’s happening at your hospital today.</p></div><button class="primary-button" id="quickAdd"><span>＋</span> Quick add</button></div>
+        <div id="pageBody"></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="itemDialog"><form method="dialog" id="itemForm"><div class="dialog-head"><div><p class="eyebrow">CARE MANAGEMENT</p><h2 id="dialogTitle">Add patient</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><div class="form-grid" id="formFields"></div><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveItem" value="default">Save details <span>→</span></button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
